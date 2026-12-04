@@ -1,34 +1,36 @@
-# Lista de compras
+# Lista de compras: optimización y pruebas
 
 **Estudiante:** Goura Hari Munera Hernández  
-**Universidad:** Fidélitas
+**Curso:** JavaScript Avanzado y Frameworks Frontend, semana 2
 
-## Descripción
-Aplicación creada con HTML, CSS y JavaScript puro para organizar una compra y calcular su costo. Permite agregar productos con precio y cantidad, buscar, marcar como comprados y eliminar. El total superior incluye toda la lista; el inferior suma los productos del filtro actual. Los datos se borran al recargar.
+Aplicación existente que permite agregar, buscar, marcar y eliminar productos; calcula totales en colones y carga datos simulados. En esta actividad se optimiza su renderizado, la respuesta de búsqueda y la accesibilidad. No corresponde al proyecto separado de consumo de una API real.
 
-## Ejecución
-Extraer el ZIP completo y abrir index.html con doble clic. No requiere instalar paquetes ni conectarse a internet.
+Aplicación publicada: https://goura-s2-consulta-y-compras.namastecocoil.chatgpt.site/compras/  
+Versión inicial publicada para comparación: https://goura-s2-consulta-y-compras.namastecocoil.chatgpt.site/antes/  
+Repositorio original: https://github.com/GouraMunera/S1_MiniProyectoJS_MuneraGouraHari  
+Estado base: e1131d38f0b492cc0bccd10493150ac7c799b200.
+
+## Ejecutar
+Extraer el ZIP y abrir index.html. También puede usarse Live Server. Para las pruebas: instalar Node.js y ejecutar `npm ci` y `npm test`. No se necesitan paquetes para usar la aplicación. No hay persistencia: la lista se borra al recargar.
 
 ## Estructura
-- index.html: estructura de la página.
-- assets/css/style.css: estilos.
-- src/main.js: punto de entrada; coordina los eventos.
-- src/ui.js: muestra los productos, totales y mensajes.
-- src/logic.js: estado de la lista, validaciones, filtros y cálculos.
-- src/async.js: consulta simulada de productos.
-- assets/js/app.js: reúne los módulos para abrir la aplicación directamente. Si se modifica src/, se regenera con `npm install` y `npm run build` (requiere Node.js).
+src/main.js coordina eventos; src/logic.js administra el estado y cálculos; src/ui.js actualiza la interfaz; src/async.js conserva la carga simulada. Cada archivo encierra sus variables y expone las funciones necesarias a través de Compras. index.html carga los cuatro scripts con defer, sin un bundle adicional que pudiera quedar desactualizado.
 
-## Closure
-En logic.js, crearLista mantiene productos y siguienteId como variables privadas. Los métodos que devuelve conservan acceso a ellas. Se eligió este closure para controlar las modificaciones del estado; obtener entrega copias.
+## Antes y después
+En GitHub, la rama antes conserva la aplicación original y main contiene la versión optimizada. La carpeta evidencias/antes permite ejecutar el código original sin cambiar de rama. El repositorio original de semana 1 no se modificó.
 
-## Funciones de orden superior
-seleccionar recibe una función como condición de filtrado. map crea copias, cambia el estado de un producto y transforma productos en filas. filter selecciona o elimina productos. reduce calcula la suma de precio por cantidad, comenzando en cero.
+Comparación: https://github.com/GouraMunera/S2_OptimizacionJS_MuneraGouraHari/compare/antes...main
 
-## Asincronía
-consultarProductos, en async.js, devuelve una promesa que espera 800 ms. Usa resolve para entregar tres productos o reject para simular un fallo. En main.js, una función async usa await para esperar los datos. La simulación permite probar ambos resultados sin depender de internet.
+Mejoras: filas identificadas por ID para conservar nodos y foco; resumen total/comprados en una sola reducción; espera de 150 ms al buscar para agrupar pulsaciones; referencias estables para el DOM; campo inválido identificado con aria-invalid, aria-describedby y foco; foco vecino al eliminar; reparación del selector CSS del mensaje; separación en módulos ejecutables sin bundle duplicado.
 
-## Manejo de errores
-try/catch maneja entradas inválidas y errores de carga. Se exige nombre de 2 a 60 caracteres, precio mayor que cero y hasta 10 millones, y cantidad entera de 1 a 999. Los mensajes de éxito y error aparecen en pantalla. finally habilita el botón cuando termina la consulta.
+## Evidencias
+- evidencias/pruebas.log: ocho pruebas aprobadas.
+- evidencias/metricas-dom.json: en un cambio de comprado con 200 filas visibles, la versión inicial crea 200 filas y la final crea 0, manteniendo las 200 filas.
+- evidencias/capturas/: comparación y validación visible.
 
-## Flujo del programa
-El formulario envía los datos a main.js. logic.js valida y actualiza la lista. Después se aplican filtros y se calculan los totales; ui.js muestra el resultado. Para cargar ejemplos, primero se espera la promesa de async.js. Los archivos se separaron por responsabilidad para facilitar su mantenimiento y reutilizar funciones.
+La métrica cuenta creación de elementos li mediante jsdom 26.1.0; no mide pintura, tiempos de red, Core Web Vitals ni velocidad en producción. La búsqueda tiene una espera intencional de 150 ms. Se verificaron también agregar, total de ₡3000 y marcado en Chrome. El informe Word reúne el diagnóstico, la priorización, las pruebas y la verificación del despliegue.
+
+## Repositorio
+https://github.com/GouraMunera/S2_OptimizacionJS_MuneraGouraHari
+
+Los commits de publicación separan el estado inicial, la optimización y las pruebas con sus evidencias. El ZIP conserva también las etiquetas locales s2-antes, s2-refactor y s2-despues.
