@@ -1,0 +1,22 @@
+
+> test
+> node --test tests/*.test.cjs
+
+✔ Agregar, calcular, marcar y quitar conserva la funcionalidad (100.763497ms)
+✔ El cambio de comprado conserva la fila y el foco (30.93308ms)
+✔ Errores con campo marcado, descripción y foco (24.785639ms)
+✔ Filtrar y buscar tras la espera muestra los productos esperados (220.053052ms)
+MÉTRICA DOM: antes=200 filas nuevas; después=0; mismas 200 filas visibles.
+✔ Carga y rechazo controlado recuperan el botón sin perder productos (1714.105212ms)
+✔ Estado privado, copia e independencia de registros (11.975661ms)
+✔ Nombre ingresado se muestra como texto, sin generar etiquetas HTML (13.893834ms)
+✔ Comparación reproducible: actualización de 200 filas visibles (282.511848ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2802.773105
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.

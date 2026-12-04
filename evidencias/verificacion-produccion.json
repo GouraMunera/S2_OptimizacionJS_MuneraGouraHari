@@ -1,0 +1,16 @@
+{
+  "fecha": "2026-12-04",
+  "entorno": "Chrome en navegador remoto, sitio publicado con acceso público",
+  "url": "https://goura-s2-consulta-y-compras.namastecocoil.chatgpt.site/compras/",
+  "acciones": [
+    {
+      "accion": "Agregar Arroz, precio 1500, cantidad 2",
+      "resultado": "Producto visible y total ₡3 000,00"
+    },
+    {
+      "accion": "Enviar formulario vacío después de agregar",
+      "resultado": "Mensaje visible, aria-invalid=true y foco en el campo Producto"
+    }
+  ],
+  "limites": "No se ejecutó Lighthouse, auditoría WCAG completa ni medición de Core Web Vitals."
+}

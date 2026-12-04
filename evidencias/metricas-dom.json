@@ -1,0 +1,11 @@
+{
+  "escenario": "Cambiar comprado en 1 de 200 productos visibles; jsdom 26.1.0; no mide pintura ni tiempo de navegador",
+  "antes": {
+    "filasNuevas": 200,
+    "filasVisibles": 200
+  },
+  "despues": {
+    "filasNuevas": 0,
+    "filasVisibles": 200
+  }
+}
