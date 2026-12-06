@@ -1,7 +1,6 @@
 {
   "fecha": "2026-12-04",
   "entorno": "Chrome en navegador remoto, sitio publicado con acceso público",
-  "url": "https://goura-s2-consulta-y-compras.namastecocoil.chatgpt.site/compras/",
   "acciones": [
     {
       "accion": "Agregar Arroz, precio 1500, cantidad 2",
