@@ -5,8 +5,6 @@
 
 Aplicación existente que permite agregar, buscar, marcar y eliminar productos; calcula totales en colones y carga datos simulados. En esta actividad se optimiza su renderizado, la respuesta de búsqueda y la accesibilidad. No corresponde al proyecto separado de consumo de una API real.
 
-Aplicación publicada: https://goura-s2-consulta-y-compras.namastecocoil.chatgpt.site/compras/  
-Versión inicial publicada para comparación: https://goura-s2-consulta-y-compras.namastecocoil.chatgpt.site/antes/  
 Repositorio original: https://github.com/GouraMunera/S1_MiniProyectoJS_MuneraGouraHari  
 Estado base: e1131d38f0b492cc0bccd10493150ac7c799b200.
 
